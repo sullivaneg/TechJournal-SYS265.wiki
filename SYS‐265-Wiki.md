@@ -36,7 +36,7 @@ From the syllabus: "This course focuses on the tasks and issues involved in the 
 > [[Docker Project]]
 
 ## Module 4: Git Deep Dive and Securing SSH
-> [[Git + Linux SSH Script]]
+> [Git + Linux SSH Script](https://github.com/sullivaneg/SYS265/wiki/Git-&-Linux-SSH-Script-Lab)
 
 ## Module 5: Automation
 > [[Automation with Ansible]]
