@@ -51,4 +51,4 @@ From the syllabus: "This course focuses on the tasks and issues involved in the 
 > [[Certs]]
 
 ## Module 9: Final Project
-> [Link to my Final Project Github Repo]()
+> [Link to my Final Project Github Repo](https://github.com/sullivaneg/SYS265_Final-Project)
