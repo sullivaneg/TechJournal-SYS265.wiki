@@ -24,8 +24,10 @@ From the syllabus: "This course focuses on the tasks and issues involved in the 
 > [[Lab 00 - Routing and Windows]]
 
 ## Module 2: Lab Network Management
-> [[Lab Network Management]]
-> [[Lab Network Project]]
+> [[Lab Network Management]]   
+>
+> [[Lab Network Project]]    
+> 
 > [[DHCP Lab]]
 
 ## Module 3: Linux Containers
