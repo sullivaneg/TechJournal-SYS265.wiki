@@ -19,7 +19,7 @@ From the syllabus: "This course focuses on the tasks and issues involved in the 
 * Web based Services
 * Automation and Provisioning
 
-# Tech Journal Labs
+# Tech Lab Journals
 ## Module 1: Course Overview & Lab Prep
 > [[Lab 00 - Routing and Windows]]
 
@@ -29,7 +29,8 @@ From the syllabus: "This course focuses on the tasks and issues involved in the 
 > [[DHCP Lab]]
 
 ## Module 3: Linux Containers
-> [[Docker Lab]]
+> [[Docker Lab]]  
+>
 > [[Docker Project]]
 
 ## Module 4: Git Deep Dive and Securing SSH
