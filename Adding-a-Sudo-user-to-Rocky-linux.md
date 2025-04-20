@@ -1,0 +1,9 @@
+# Introduction
+I find myself typing this process out a lot in all my tech journals so I'm going to centralize it here. 
+
+# Adding sudo user to Rocky Linux Box
+1. Sign in as the default root user
+2. ```useradd emma```
+3. ```passwd emma``` -> set password
+4. ```usermod -aG wheel emma```
+5. Exit out and sign back in
