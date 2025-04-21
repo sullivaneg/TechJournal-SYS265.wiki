@@ -69,11 +69,11 @@ I've set up a dozen rocky linux boxes at this point and never had any trouble us
 > ![image](https://github.com/user-attachments/assets/0b30abb6-6ef8-4564-bcc7-9408cd7c243b)    
 >     
 > That's correct I don't know why ifconfig isn't showing that and why I can't ping that address.        
-> 6. ```nmcli connection modify "ens192" ipv4.method manual ipv4.addresses "10.0.5.91/24" ipv4.gateway "10.0.5.2" ipv4.dns "10.0.5.5"```
-> 7. nmcli connection reload
-> 8. Okay so I had someone come look at it and we deduced that my DHCP was automatically assigning IPs to both of them. 
-> 9. on MGMT01 DHCP manager I deleted 152 and 153. 
-> 10. nmtui I deleted the Dns and search domain
-> 11. deactivated and reactivated the connection
-> 12. Added dns and search domain back and then restarted network manager.
+> 6. ```nmcli connection modify "ens192" ipv4.method manual ipv4.addresses "10.0.5.91/24" ipv4.gateway "10.0.5.2" ipv4.dns "10.0.5.5"```     
+> 7. nmcli connection reload     
+> 8. Okay so I had someone come look at it and we deduced that my DHCP was automatically assigning IPs to both of them.     
+> 9. on MGMT01 DHCP manager I deleted 152 and 153.     
+> 10. nmtui I deleted the Dns and search domain    
+> 11. deactivated and reactivated the connection      
+> 12. Added dns and search domain back and then restarted network manager.      
 > 13. Both IP addresses are correct now
