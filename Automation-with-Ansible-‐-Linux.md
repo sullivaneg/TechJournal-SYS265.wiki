@@ -1,5 +1,5 @@
 # Introduction
-
+This is the first 10 or so pages of the Automation with Ansible Lab for part two navigate to [[Automation with Ansible - Windows]].
 ***
 # Networking
 ## Networking "Controller" - Ubuntu
