@@ -24,7 +24,8 @@
 > 8. ```hostname```     
 >     
 > ![image](https://github.com/user-attachments/assets/b4ab360d-6b4e-4f61-8ec3-140092442ee0)     
->
+>     
+> 9. On MGMT01-emma add A and PTR records
 
 ## Networking "Ansible1" - Rocky Linux 8.6
 ### Step 1: Change cabling to be on LAN network
@@ -37,8 +38,9 @@
 > 3. <back> -> Set system hostname -> "ansible01-emma" -> <OK>
 > 4. Quit
 > 5. ipconfig
+> 6. On MGMT01-emma add all A and PTR records.
 
-### Networking "Ansible2" - Rocky Linux 8.6
+## Networking "Ansible2" - Rocky Linux 8.6
 Same steps as networking Ansible01-emma but IP address is 10.0.5.92 and hostname ansible02-emma.
 
 ***
@@ -54,7 +56,131 @@ The following are the added sudo accounts to the three boxes we are setting up. 
 > ![image](https://github.com/user-attachments/assets/1bcb71a8-2cec-4312-ac20-70bcd394491f)    
 >
 ***
+# Installing Ansible
+### Step 1: SSH into deployer
+> 1. I used putty to SSH in to emma@controller-emma
+> 2. Flight check for connectivity (Deliverable 1):     
+>      
+> ![image](https://github.com/user-attachments/assets/63793c36-be2e-429f-88e6-82f131ef6898)     
+>    
+> 3. ```sudo su - deployer``` to switch to the deployer user
+> 4. ```sudo -i``` to elevate to root privileges (Steps 3 + 4 for Deliverable 2)     
+>     
+> ![image](https://github.com/user-attachments/assets/1f6b78d5-06d8-4fb8-838c-1c7b553fff4c)      
+>    
 
+### Step 2: Install ansible  
+> 1. ```sudo apt install ansible sshpass python3-paramiko```      
+> 2. ```ansible --version``` to check for successful installation (Deliverable 3)      
+>       
+> ![image](https://github.com/user-attachments/assets/bc1a1616-02c4-4687-84b3-b2be41e7e5d5)     
+>    
+
+### Step 3: Create /etc/sudoers.d/sys265 on all Linux systems
+> 1. On controller: ```nano /etc/sudoers.d/sys265```      
+>       
+> ![image](https://github.com/user-attachments/assets/416429f6-13a2-4991-8c49-dd8e6d1c3367)     
+>    
+> 2. On ansible01-emma: ```nano /etc/sudoers.d/sys265```      
+>     
+> ![image](https://github.com/user-attachments/assets/d6e5d3e3-e28c-43f1-869e-fdd92520e323)     
+>    
+> 3. On ansible02-emma: ```nano /etc/sudoers.d/sys265```   
+>       
+> ![image](https://github.com/user-attachments/assets/e90cf14e-f0ba-4f14-865f-020b0b9c61ed)      
+>     
+
+### Step 4: On Controller create an RSA keypair
+> 1. On controller-emma, ```exit``` back to deployer from root and ```ssh-keygen``` -> saved to default /home/deployer/.ssh/id_rsa
+> 2. Created a lovely passphrase
+> 3. ```ssh-copy-id -i ~/.ssh/id_rsa.pub deployer@ansible01-emma``` to copy the key to the ansible01-emma box.
+> 4. ``ssh-copy-id -i ~/.ssh/id_rsa.pub deployer@ansible02-emma``` to copy the key to the ansible02-emma box.
+> 5. ```eval $(ssh-agent)``` to start the ssh agent
+> 6. ```ssh-add -t 14400``` to extend the time before authenticating again
+
+### Step 5: Attempting passwordless login
+> 1. ```ssh deployer@ansible01-emma```      
+>     
+> ![image](https://github.com/user-attachments/assets/a58e5c48-aeb8-4408-bc3e-8cee65817e81)      
+>      
+> 2. ```ssh deployer@ansible02-emma```      
+>     
+> ![image](https://github.com/user-attachments/assets/cf72836b-a770-47da-96cb-8c6f4f902d4c)      
+>     
+> Deliverable 4:      
+>      
+> ![image](https://github.com/user-attachments/assets/08529a30-5c1b-49f6-a95b-6f23ebc6ca5c)     
+>    
+
+***
+# First Run
+### Step 1: Set up directory structure and inventory file
+> 1. ```pwd``` should be "/home/deployer" on controller-emma 
+> 2. ```mkdir -p ansible/roles```
+> 3. ```cd ansible/```
+> 4. ```echo ansible01-emma >> inventory.txt```
+> 5. ```echo ansible02-emma >> inventory.txt```    
+> 6. ```cat inventory.txt```    
+>     
+> ![image](https://github.com/user-attachments/assets/4aa4338c-85c5-4488-a5f1-2e13559ba688)     
+>     
+
+### Step 2: Ping all machines in inventory.txt
+```ansible all -m ping -i inventory.txt```     
+    
+![image](https://github.com/user-attachments/assets/2db33556-dfbc-4c53-aa20-2979b5eb73ae)
+    
+### Step 3: Run a different command
+> 1. ```ansible all -a hostname -i inventory.txt```
+> 2. ```ansible all -a ifconfig -i inventory.txt```      
+>     
+> ![image](https://github.com/user-attachments/assets/868fc161-5a58-4cdf-b481-a377236f4456)     
+>
+   
+***
+# Categorizing Hosts by Type
+> 1. ```nano inventory.txt```     
+>     
+> ![image](https://github.com/user-attachments/assets/bd34af9f-4ebb-4c7a-ac0a-c89c532aae22)    
+>    
+> 2. We're going to ping just ansible02-emma by pinging ```ansible webmin -m ping -i inventory.txt```      
+>    
+> ![image](https://github.com/user-attachments/assets/26ae8a2c-751e-49b9-b50d-0df7fab79998)      
+>     
+
+***
+# webmin playbook installation
+### Step 1: Ansible Galaxy script 
+> 1. We're going to use an ansible script from Ansible Galaxy to install webmin playbook. 
+> 2. ```ansible-galaxy install semuadmin.webmin -p roles/```    
+>      
+> ![image](https://github.com/user-attachments/assets/6e7cbc8b-a42d-4c1e-96a7-fcafa598cc3a)      
+>    
+### Step 2: Create a playbook called webmin.yml
+> 1. Configure inventory.txt so that ansible2 is in the webmin group, which I think I did above. I'm going to add [apache] above ansible01-emma.
+> 2. ```cd /roles```
+> 3. ```nano webmin.yml```       
+>     
+> ![image](https://github.com/user-attachments/assets/d021f52d-195f-40ad-ae89-ebed8abb0249)      
+>     
+
+### Step 3: Execute the playbook
+> 1. ```cd ~``` -> ansible
+> 2. ```ansible-playbook -i inventory.txt roles/webmin.yml```    
+> Error: fatal: no package webmin available
+> 3. Go to Ansible Galaxy
+> 4. ```ansible-galaxy role install Avery-Luther.rockywebmin -p roles/```
+> 5. ```cd roles``` -> ```nano webmin.yml```      
+>      
+> ![image](https://github.com/user-attachments/assets/8d387783-8ced-4f8c-a042-c6e3b722351c)
+>      
+> 6. Repeat steps 1-2 again
+> 7. Yippee it worked!    
+>    
+> ![image](https://github.com/user-attachments/assets/1afb1993-02c4-4bfd-ad64-f3eeb62d4078)     
+> 
+
+### Login to webmin as root@ansible02-emma
 
 ***
 # Troubleshooting
