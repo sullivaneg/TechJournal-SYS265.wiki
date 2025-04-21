@@ -202,9 +202,24 @@ The following are the added sudo accounts to the three boxes we are setting up. 
 > 2. ```cd /roles```
 > 3. ```nano apache.yml```       
 >     
-> ![image](https://github.com/user-attachments/assets/d021f52d-195f-40ad-ae89-ebed8abb0249)      
+> ![image](https://github.com/user-attachments/assets/34d2e3f2-09eb-4dde-9325-1a3bcf7edfd8)       
 >     
 
+### Step 3: Execute the playbook
+> 1. ```cd ~``` -> ansible
+> 2. ```ansible-playbook -i inventory.txt roles/webmin.yml```    
+> Error: fatal: no package webmin available
+> 3. Go to Ansible Galaxy
+> 4. ```ansible-galaxy role install Avery-Luther.rockywebmin -p roles/```
+> 5. ```cd roles``` -> ```nano webmin.yml```      
+>      
+> ![image](https://github.com/user-attachments/assets/8d387783-8ced-4f8c-a042-c6e3b722351c)
+>      
+> 6. Repeat steps 1-2 again
+> 7. Yippee it worked!    
+>    
+> ![image](https://github.com/user-attachments/assets/1afb1993-02c4-4bfd-ad64-f3eeb62d4078)     
+> 
 
 
 
