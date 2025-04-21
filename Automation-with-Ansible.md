@@ -207,8 +207,11 @@ The following are the added sudo accounts to the three boxes we are setting up. 
 
 ### Step 3: Execute the playbook
 > 1. ```cd ~``` -> ansible
-> 2. ```ansible-playbook -i inventory.txt roles/webmin.yml```    
-> Error: fatal: no package webmin available
+> 2. ```ansible-playbook -i inventory.txt roles/apache.yml```    
+> ```
+> TASK [geerlingguy.apache : Include OS-specific variables.] *********************
+fatal: [ansible01-emma]: FAILED! => {"ansible_facts": {}, "ansible_included_var_files": [], "changed": false, "message": "Could not find or access 'Rocky.yml'\nSearched in:\n\t/home/deployer/ansible/roles/geerlingguy.apache/vars/Rocky.yml\n\t/home/deployer/ansible/roles/geerlingguy.apache/Rocky.yml\n\t/home/deployer/ansible/roles/geerlingguy.apache/tasks/vars/Rocky.yml\n\t/home/deployer/ansible/roles/geerlingguy.apache/tasks/Rocky.yml\n\t/home/deployer/ansible/roles/vars/Rocky.yml\n\t/home/deployer/ansible/roles/Rocky.yml on the Ansible Controller.\nIf you are using a module and expect the file to exist on the remote, see the remote_src option"}
+> ```
 > 3. Go to Ansible Galaxy
 > 4. ```ansible-galaxy role install Avery-Luther.rockywebmin -p roles/```
 > 5. ```cd roles``` -> ```nano webmin.yml```      
