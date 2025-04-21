@@ -57,7 +57,7 @@ The following are the added sudo accounts to the three boxes we are setting up. 
 
 
 ***
-#Troubleshooting
+# Troubleshooting
 ## Nmtui Ansible 1 and Ansible 2
 I've set up a dozen rocky linux boxes at this point and never had any trouble using nmtui but for some reason this time it was not updating my IP address. Here are the steps I took to fix this:
 > 1. ```dnf update```    
