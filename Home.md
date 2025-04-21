@@ -39,7 +39,8 @@ From the syllabus: "This course focuses on the tasks and issues involved in the 
 > [Git + Linux SSH Script](https://github.com/sullivaneg/SYS265/wiki/Git-&-Linux-SSH-Script-Lab)
 
 ## Module 5: Automation
-> [[Automation with Ansible]]
+> [[Automation with Ansible - Linux]]
+> [[Automation with Ansible - Windows]]
 
 ## Module 6: Group Policy
 > [[AD - GPO]]
