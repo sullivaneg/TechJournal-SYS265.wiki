@@ -1,7 +1,7 @@
 # Introduction
 
 ***
-#Networking
+# Networking
 ## Networking "Controller" - Ubuntu
 ### Step 1: Change cabling to be on LAN network
 ### Step 2: Use netplan to configure IP, Default Gateway, DNS     
