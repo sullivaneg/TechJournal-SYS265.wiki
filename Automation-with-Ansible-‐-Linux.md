@@ -1,5 +1,5 @@
 # Introduction
-This is the first 10 or so pages of the Automation with Ansible Lab for part two navigate to [[Automation with Ansible - Windows]].
+
 ***
 # Networking
 ## Networking "Controller" - Ubuntu
@@ -217,10 +217,10 @@ fatal: [ansible01-emma]: FAILED! => {"ansible_facts": {}, "ansible_included_var_
 > * ```ln -s RedHat.yml Rocky.yml```
 > 4. Step 2 again      
 
-'''      
+```      
 TASK [geerlingguy.apache : include_tasks] *************************************
 fatal: [ansible01-emma]: FAILED! => {"reason": "Could not find or access '/home/deployer/ansible/roles/setup-Rocky.yml' on the Ansible Controller."}     
-'''     
+```     
 > 5. Go to ```~/ansible/roles/geerlingguy.apache/tasks`` and create a symlink ```ln -s setup-RedHat.yml setup-Rocky.yml```    
 > 6. Step 2 again    
 
@@ -230,21 +230,12 @@ TASK [geerlingguy.apache : Configure Apache.]
 fatal: [ansible01-emu]: FAILED! => {"reason": "Could not find or access '/home/deployer/ansible/roles/configure-Rocky.yml' on the Ansible Controller."}     
 ```
 
-> 7. 
-> 3. Go to Ansible Galaxy
-> 4. ```ansible-galaxy role install Avery-Luther.rockywebmin -p roles/```
-> 5. ```cd roles``` -> ```nano webmin.yml```      
->      
-> ![image](https://github.com/user-attachments/assets/8d387783-8ced-4f8c-a042-c6e3b722351c)
->      
-> 6. Repeat steps 1-2 again
-> 7. Yippee it worked!    
+> 7. Go to ```~/ansible/roles/geerlingguy.apache/tasks``` and create a symlink ```ln -s configure-RedHat.yml configure-Rocky.yml```     
+> 8. Step 2 again      
+> 9. It worked!
 >    
-> ![image](https://github.com/user-attachments/assets/1afb1993-02c4-4bfd-ad64-f3eeb62d4078)     
+> ![image](https://github.com/user-attachments/assets/ca485390-2e56-4b30-97a2-85792d8ac390)     
 > 
-
-
-
 
 ***
 # Troubleshooting
