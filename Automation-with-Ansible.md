@@ -220,7 +220,17 @@ fatal: [ansible01-emma]: FAILED! => {"ansible_facts": {}, "ansible_included_var_
 '''      
 TASK [geerlingguy.apache : include_tasks] *************************************
 fatal: [ansible01-emma]: FAILED! => {"reason": "Could not find or access '/home/deployer/ansible/roles/setup-Rocky.yml' on the Ansible Controller."}     
-'''
+'''     
+> 5. Go to ```~/ansible/roles/geerlingguy.apache/tasks`` and create a symlink ```ln -s setup-RedHat.yml setup-Rocky.yml```    
+> 6. Step 2 again    
+
+```     
+TASK [geerlingguy.apache : Configure Apache.] 
+*******************************************************************
+fatal: [ansible01-emu]: FAILED! => {"reason": "Could not find or access '/home/deployer/ansible/roles/configure-Rocky.yml' on the Ansible Controller."}     
+```
+
+> 7. 
 > 3. Go to Ansible Galaxy
 > 4. ```ansible-galaxy role install Avery-Luther.rockywebmin -p roles/```
 > 5. ```cd roles``` -> ```nano webmin.yml```      
