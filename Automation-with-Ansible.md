@@ -180,7 +180,34 @@ The following are the added sudo accounts to the three boxes we are setting up. 
 > ![image](https://github.com/user-attachments/assets/1afb1993-02c4-4bfd-ad64-f3eeb62d4078)     
 > 
 
-### Login to webmin as root@ansible02-emma
+***
+# Login to webmin as root@ansible02-emma
+> 1. On ansible02-emma ```firewall-cmd --permanent --add-port=10000/tcp```
+> 2. ```firewall-cmd --reload```
+> 3. navigate to https://ansible02-emma:10000 (Deliverable 6)        
+>      
+> ![image](https://github.com/user-attachments/assets/2ee411e8-d4c1-4853-bba8-fccd7d503e0a)       
+>    
+***
+# Installing a role of my choosing
+### Step 1: Ansible Galaxy script 
+> 1. We're going to use an ansible script from Ansible Galaxy to install webmin playbook. 
+> 2. ```ansible-galaxy role install geerlingguy.apache -p roles/```         
+>       
+> ![image](https://github.com/user-attachments/assets/7b9d1696-4407-4125-ae67-45ec9c141245)     
+>    
+
+### Step 2: Create a playbook called apache.yml
+> 1. Configure inventory.txt so that ansible2 is in the apache group, which I did above. 
+> 2. ```cd /roles```
+> 3. ```nano apache.yml```       
+>     
+> ![image](https://github.com/user-attachments/assets/d021f52d-195f-40ad-ae89-ebed8abb0249)      
+>     
+
+
+
+
 
 ***
 # Troubleshooting
