@@ -25,6 +25,11 @@ This is the second half of the automation with ansible lab.
 >     
 > ![image](https://github.com/user-attachments/assets/24b64fec-07ee-4985-8df1-66076997df5f)      
 >      
+> Deliverable 9:      
+>  
+> ![image](https://github.com/user-attachments/assets/0298c3be-221f-44f8-b714-f2efb81b4591)     
+>    
+
 
 ### Step 4: 
 
