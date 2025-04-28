@@ -18,7 +18,11 @@ This is the second half of the automation with ansible lab.
 > ![image](https://github.com/user-attachments/assets/8b8c88be-9af2-4be7-96d4-7fe3f5db5faf)     
 >
 
-### Step 3: Changing Default Shell to be Powershell
+***
+
+# SSH into MGMT01-Emma
+
+### Step 1: Changing Default Shell to be Powershell
 > 1. ```Set-ItemProperty "HKLM:\Software\Microsoft\Powershell\1\ShellIds" -Name ConsolePrompting -Value $true```
 > 2. ```New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -PropertyType String -Force```    
 > 3. Try to SSH back into MGMT1
@@ -30,8 +34,19 @@ This is the second half of the automation with ansible lab.
 > ![image](https://github.com/user-attachments/assets/0298c3be-221f-44f8-b714-f2efb81b4591)     
 >    
 
+### Step 2: Update inventory.txt
+> 1. Exit back to deployer@controller-emma
+> 2. ```cat inventory.txt```
+> 3. Update Inventory.txt     
+>     
+> ![image](https://github.com/user-attachments/assets/8b3645f5-91b8-402c-b3f3-81ba563850ed)      
+>    
 
-### Step 4: 
+### Step 3: Ping Windows machine
+> 1. ```ansible windows -i inventory.txt -m win_ping -u emma.sullivan-adm@emma.local --ask-pass```    
+>     
+> 
+
 
 
 *** 
