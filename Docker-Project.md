@@ -68,4 +68,10 @@ The following is the final file structure for this mini project.
 # Build and run the services
 ```docker-compose up```      
 
+***
+# Testing
+### Step 1: On WKS1-TheGays navigate to http://util-thegays:80
+![image](https://github.com/user-attachments/assets/b32131fb-1d5e-4975-bffb-e94a30412598)
+
+### Step 2: On WKS1-TheGays navigate to http://util-thegays:3000
 
