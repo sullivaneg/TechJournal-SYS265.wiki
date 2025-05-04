@@ -40,7 +40,7 @@ The following is the final file structure for this mini project.
 
 # Backend
 ### Step 1: Create the index.js file
-![image](https://github.com/user-attachments/assets/30d756cf-a9ae-4bd2-909f-dc448744eb15)
+![image](https://github.com/user-attachments/assets/e4abf92e-3928-46ac-9d28-0f3550fb7b0f)
 
 ### Step 2: Create the package.json file
 ![image](https://github.com/user-attachments/assets/d780f1e7-9d44-437c-953d-08e43a4e7eb6)
