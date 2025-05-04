@@ -70,8 +70,4 @@ The following is the final file structure for this mini project.
 
 ***
 # Testing
-### Step 1: On WKS1-TheGays navigate to http://util-thegays:80
-![image](https://github.com/user-attachments/assets/b32131fb-1d5e-4975-bffb-e94a30412598)
-
-### Step 2: On WKS1-TheGays navigate to http://util-thegays:3000
-
+Link to my [Demo Video](https://drive.google.com/file/d/1OEl_Y2OGBC0TmutWyS7Nu87PB64IkzRH/view?usp=sharing)
