@@ -13,6 +13,8 @@ For this project I'm going to set up a multi-container Blog App using Docker Com
 ```systemctl status docker```        
 ![image](https://github.com/user-attachments/assets/37d03560-7514-4213-aef5-ceccebb78374)
 
+### Step 5: Allow local user to manage and run docker commands
+```sudo usermod -aG docker gay-adm```
 
 ### Notes:
 * docker-ce: provides functionality for building and running docker containers (dockerd)
@@ -46,4 +48,24 @@ The following is the final file structure for this mini project.
 ***
 
 # Dockerize the Frontend, Backend and Database
-### Step 1: Configuring the frontend Docker file
+### Step 1: Create the frontend Dockerfile        
+![image](https://github.com/user-attachments/assets/fe6bb1b6-b1fb-4dae-9c33-39568510a326)
+
+### Step 2: Create the backend Dockerfile
+![image](https://github.com/user-attachments/assets/c4a9884a-2d74-4d75-89aa-c290aacd502d)
+
+### Step 3: Create the Database Dockerfile
+![image](https://github.com/user-attachments/assets/35ca834f-3366-40bc-86c4-c3d24906a917)
+
+***
+
+# Configure Docker Compose
+### Step 1: Create the docker-compose.yml file
+![image](https://github.com/user-attachments/assets/76410025-9690-42b0-9c87-aa295d7c4453)
+
+***
+
+# Build and run the services
+```docker-compose up```      
+
+
