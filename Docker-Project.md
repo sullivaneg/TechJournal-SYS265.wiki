@@ -55,7 +55,7 @@ The following is the final file structure for this mini project.
 ![image](https://github.com/user-attachments/assets/c4a9884a-2d74-4d75-89aa-c290aacd502d)
 
 ### Step 3: Create the Database Dockerfile
-![image](https://github.com/user-attachments/assets/35ca834f-3366-40bc-86c4-c3d24906a917)
+![image](https://github.com/user-attachments/assets/eeebeae4-b11d-4086-8c75-939dc27e58a9)
 
 ***
 
